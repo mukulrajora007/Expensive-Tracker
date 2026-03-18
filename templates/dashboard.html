@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Dashboard</h2>
+
+<a href="/add" class="btn btn-primary mb-3">Add Expense</a>
+
+<table class="table table-bordered">
+<tr>
+<th>Amount</th>
+<th>Category</th>
+<th>Note</th>
+<th>Action</th>
+</tr>
+
+{% for e in expenses %}
+<tr>
+<td>{{e.amount}}</td>
+<td>{{e.category}}</td>
+<td>{{e.note}}</td>
+<td>
+<a href="/edit/{{e.id}}" class="btn btn-warning">Edit</a>
+<a href="/delete/{{e.id}}" class="btn btn-danger">Delete</a>
+</td>
+</tr>
+{% endfor %}
+
+</table>
+
+<h4>Total: ₹{{total}}</h4>
+
+{% endblock %}

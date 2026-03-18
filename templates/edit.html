@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Edit Expense</h2>
+
+<form method="POST">
+<input class="form-control mb-2" name="amount" value="{{exp.amount}}">
+<input class="form-control mb-2" name="category" value="{{exp.category}}">
+<input class="form-control mb-2" name="note" value="{{exp.note}}">
+<button class="btn btn-primary">Update</button>
+</form>
+
+{% endblock %}
